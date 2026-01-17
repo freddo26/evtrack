@@ -1,0 +1,123 @@
+<ion-menu side="start" menuId="admin-menu" contentId="main-content">
+  <ion-content class="fides-sidebar-content">
+    
+    <div class="sidebar-top">
+      <div class="logo-wrapper">
+        <div class="logo-circle"></div>
+        <h2 class="brand-name">FIDES</h2>
+      </div>
+      <ion-menu-toggle>
+        <ion-icon name="chevron-back-outline" class="close-icon"></ion-icon>
+      </ion-menu-toggle>
+    </div>
+
+    <div class="nav-container">
+      <ion-list lines="none" class="nav-list">
+        <ion-item button class="nav-item active" [routerLink]="isAdminUser ? '/admin' : '/homepage'">
+          <ion-icon slot="start" name="grid-outline"></ion-icon>
+          <ion-label>Dashboard</ion-label>
+        </ion-item>
+        <ion-item button class="nav-item" routerLink="/cases">
+          <ion-icon slot="start" name="folder-open-outline"></ion-icon>
+          <ion-label>Cases</ion-label>
+        </ion-item>
+        <ion-item button class="nav-item" routerLink="/activitylog">
+          <ion-icon slot="start" name="document-text-outline"></ion-icon>
+          <ion-label>Activity Logs</ion-label>
+          <ion-badge slot="end" color="danger">12</ion-badge>
+        </ion-item>
+        <ion-item button class="nav-item" routerLink="/uploadnewcase">
+          <ion-icon slot="start" name="cloud-upload-outline"></ion-icon>
+          <ion-label>Upload New Case</ion-label>
+        </ion-item>
+        <ion-item button class="nav-item" routerLink="/seecompleted">
+          <ion-icon slot="start" name="folder-open-outline"></ion-icon>
+          <ion-label>See Completed Cases</ion-label>
+        </ion-item>
+        <ion-item button class="nav-item">
+          <ion-icon slot="start" name="settings-outline"></ion-icon>
+          <ion-label>Settings</ion-label>
+        </ion-item>
+      </ion-list>
+    </div>
+
+    <div class="sidebar-footer">
+      <ion-item button class="nav-item logout" (click)="logout()">
+        <ion-icon slot="start" name="log-out-outline"></ion-icon>
+        <ion-label>Log out</ion-label>
+      </ion-item>
+    </div>
+  </ion-content>
+</ion-menu>
+
+<div class="ion-page" id="main-content">
+  <ion-header class="ion-no-border">
+    <ion-toolbar class="main-toolbar">
+      <ion-buttons slot="start">
+        <ion-button (click)="toggleMenu()">
+          <ion-icon name="menu-outline" class="menu-btn"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+      
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content [fullscreen]="true" class="dashboard-main">
+    <div class="main-body-container">
+      <div class="welcome-section">
+        <h1>WELCOME, ADMINISTRATOR</h1>
+        <p class="badge-info">System Authority | Badge #01 | RA 10173 & 10175 Control</p>
+      </div>
+
+      <div class="quick-grid">
+        <ion-card class="stats-card admin-gold">
+          <div class="stats-content" routerLink="/cases">
+            <span class="count">{{ pendingCount }}</span>
+            <span class="label">Pending Review</span>
+          </div>
+        </ion-card>
+        <ion-card class="stats-card">
+          <div class="stats-content" routerLink="/cases">
+            <span class="count">{{ totalCount }}</span>
+            <span class="label">Total Cases</span>
+          </div>
+        </ion-card>
+
+        <ion-card class="complete-card">
+          <div class="stats-content" routerLink="/seecompleted">
+            <span class="count">{{ completeCount }}</span>
+            <span class="label">Completed Cases</span>
+          </div>
+        </ion-card>
+
+        <ion-card class="complete-card">
+          <div class="stats-content" routerLink="/uploadnewcase">
+            <span class="count">( + icon )</span>
+            <span class="label">Add new case</span>
+          </div>
+        </ion-card>
+      </div>
+
+
+
+      <div class="recent-activity-section">
+        <h2 class="section-title">Recent Activity</h2>
+        <ion-card class="activity-card">
+          <ion-list lines="none" style="max-height: 300px; overflow-y: auto;">
+            <ion-item class="activity-item" *ngFor="let log of recentLogs">
+              <ion-icon name="document-text" slot="start" class="activity-icon"></ion-icon>
+              <ion-label>
+                <h3>{{ log.filename }}</h3>
+                <p>Case #{{ log.caseID }} - {{ log.caseName }}</p>
+              </ion-label>
+              <span class="timestamp" slot="end">{{ log.uploadedAt | date:'short' }}</span>
+            </ion-item>
+            <ion-item *ngIf="recentLogs.length === 0" class="activity-item">
+              <ion-label>No recent activity.</ion-label>
+            </ion-item>
+          </ion-list>
+        </ion-card>
+      </div>
+    </div>
+  </ion-content>
+</div>

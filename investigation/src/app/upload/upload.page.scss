@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+* { font-family: 'Inter', sans-serif !important; box-sizing: border-box; }
+
+/* ═══════════════════════════════════════════
+   ENHANCED SIDEBAR WITH GLASS MORPHISM
+   ═══════════════════════════════════════════ */
+.fides-sidebar-content {
+  --background: linear-gradient(165deg, #0a1e5f 0%, #001349 50%, #000a2e 100%);
+  background: var(--background) !important;
+  --color: white;
+  position: relative;
+  
+  &::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .sidebar-top { 
+    padding: 35px 25px 30px; display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    .logo-wrapper { display: flex; align-items: center; gap: 14px;
+      .logo-circle { width: 44px; height: 44px; background: linear-gradient(135deg, #0066FF 0%, #0047AB 100%); border-radius: 13px; box-shadow: 0 8px 20px rgba(0, 102, 255, 0.4); position: relative;
+        &::after { content: ''; position: absolute; inset: 3px; background: rgba(255, 255, 255, 0.2); border-radius: 10px; } }
+      .brand-name { font-size: 24px; font-weight: 800; color: white; margin: 0; letter-spacing: 1.5px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); } }
+  }
+
+  .nav-container { padding: 25px 18px;
+    .nav-list { background: transparent !important;
+      .nav-item { 
+        --background: transparent !important; --color: rgba(255, 255, 255, 0.65); border-radius: 14px; margin-bottom: 6px;
+        &.active { 
+          --background: rgba(0, 102, 255, 0.15) !important; --color: white; border: 1px solid rgba(0, 102, 255, 0.3); font-weight: 600;
+          &::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 4px; height: 24px; background: linear-gradient(180deg, #0066FF 0%, #0047AB 100%); border-radius: 0 4px 4px 0; } }
+      }
+    }
+  }
+
+  .sidebar-footer { padding: 20px 18px 25px; position: absolute; bottom: 0; width: 100%; border-top: 1px solid rgba(255, 255, 255, 0.08); background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.2) 100%);
+    .logout { --background: transparent !important; --color: rgba(255, 255, 255, 0.75); font-weight: 600; } }
+}
+
+/* ═══════════════════════════════════════════
+   MODERN HEADER WITH DARK BLUE GRADIENT
+   ═══════════════════════════════════════════ */
+.main-toolbar {
+  --background: linear-gradient(135deg, #001A72 0%, #000E4D 100%);
+  --color: white; --min-height: 65px; box-shadow: 0 4px 20px rgba(0, 26, 114, 0.25);
+  .header-search-container { display: flex; justify-content: center; position: absolute; width: 100%; left: 0; z-index: -1; }
+  .custom-searchbar { width: 100%; max-width: 220px; --background: rgba(255, 255, 255, 0.18); --border-radius: 12px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); }
+  .user-profile-icon { font-size: 34px; color: white; }
+}
+
+/* ═══════════════════════════════════════════
+   DASHBOARD MAIN CONTENT
+   ═══════════════════════════════════════════ */
+.dashboard-main { --background: #f8fafc; }
+.main-body-container { padding-bottom: 30px; }
+
+.welcome-section { 
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%); padding: 28px 24px; border-radius: 20px; margin: 20px 20px 28px 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); border: 1px solid rgba(30, 64, 175, 0.08); position: relative; overflow: hidden;
+  h1 { font-size: 22px; font-weight: 800; background: linear-gradient(135deg, #1e293b 0%, #475569 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; }
+}
+
+/* UPLOAD PAGE SPECIFIC CARDS */
+.standard-card { background: white; border-radius: 20px; padding: 20px; margin: 10px 20px 25px 20px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); border: 1px solid rgba(226, 232, 240, 0.8); }
+.section-title { font-size: 15px; font-weight: 800; color: #1e293b; padding: 0 20px; margin: 0 0 6px 0; letter-spacing: 0.8px; }
+
+/* Custom Input Styling */
+.input-group { margin-bottom: 18px;
+  .custom-label { font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 8px; display: block; }
+  .custom-input-item { --background: #f1f5f9; --border-radius: 12px; border: 1px solid #e2e8f0; }
+}
+
+/* Modern Drop Zone */
+.drop-zone { border: 2px dashed #cbd5e1; border-radius: 20px; padding: 40px 20px; text-align: center; transition: all 0.3s ease; background: #f8fafc;
+  .upload-icon-anim { font-size: 48px; color: #0066FF; margin-bottom: 15px; }
+  h4 { font-weight: 700; color: #1e293b; }
+}
+
+.report-item { margin-bottom: 12px;
+  .report-icon-box { width: 40px; height: 40px; background: #f1f5f9; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 15px; color: #001A72; font-size: 20px; }
+}
+
+.submission-area { padding: 0 20px 40px 20px;
+  .custom-progress { height: 10px; border-radius: 5px; --progress-background: #0066FF; }
+  .button-row { display: grid; grid-template-columns: 1fr 2fr; gap: 15px;
+    .btn-submit { --border-radius: 14px; --background: #ef4444; font-weight: 700; } }
+}

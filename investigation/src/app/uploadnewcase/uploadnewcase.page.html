@@ -1,0 +1,113 @@
+<ion-menu side="start" menuId="first" contentId="main-content">
+  <ion-content class="fides-sidebar-content">
+    
+    <div class="sidebar-top">
+      <div class="logo-wrapper">
+        <div class="logo-circle"></div>
+        <h2 class="brand-name">FIDES</h2>
+      </div>
+      <ion-menu-toggle>
+        <ion-icon name="chevron-back-outline" class="close-icon"></ion-icon>
+      </ion-menu-toggle>
+    </div>
+
+     <div class="nav-container">
+      <ion-list lines="none" class="nav-list">
+        <ion-item button class="nav-item" [routerLink]="isAdminUser ? '/admin' : '/homepage'">
+          <ion-icon slot="start" name="grid-outline"></ion-icon>
+          <ion-label>Dashboard</ion-label>
+        </ion-item>
+        <ion-item button class="nav-item" routerLink="/cases">
+          <ion-icon slot="start" name="folder-open-outline"></ion-icon>
+          <ion-label>Cases</ion-label>
+        </ion-item>
+        <ion-item button class="nav-item" routerLink="/activitylog">
+          <ion-icon slot="start" name="document-text-outline"></ion-icon>
+          <ion-label>Activity Logs</ion-label>
+          <ion-badge slot="end" color="danger">12</ion-badge>
+        </ion-item>
+        <ion-item button class="nav-item" routerLink="/uploadnewcase" *ngIf="isAdminUser">
+          <ion-icon slot="start" name="cloud-upload-outline"></ion-icon>
+          <ion-label>Upload New Case</ion-label>
+        </ion-item>
+        <ion-item button class="nav-item" routerLink="/seecompleted">
+          <ion-icon slot="start" name="folder-open-outline"></ion-icon>
+          <ion-label>See Completed Cases</ion-label>
+        </ion-item>
+        <ion-item button class="nav-item">
+          <ion-icon slot="start" name="settings-outline"></ion-icon>
+          <ion-label>Settings</ion-label>
+        </ion-item>
+      </ion-list>
+    </div>
+
+    <div class="sidebar-footer">
+      <ion-item button class="nav-item logout" (click)="logout()">
+        <ion-icon slot="start" name="log-out-outline"></ion-icon>
+        <ion-label>Log out</ion-label>
+      </ion-item>
+    </div>
+  </ion-content>
+</ion-menu>
+
+<ion-content id="main-content" [fullscreen]="true">
+  <ion-header [translucent]="true" class="ion-no-border">
+    <ion-toolbar class="main-toolbar">
+      <ion-buttons slot="start">
+        <ion-button (click)="toggleMenu()">
+          <ion-icon name="menu-outline" class="menu-btn"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+
+    </ion-toolbar>
+  </ion-header>
+
+  <h3>&nbsp;&nbsp;&nbsp;Upload New Case:</h3>
+
+  <ion-card>
+    <h6>Step 1: CASE INFORMATION</h6>
+    <div class="fild">
+      <ion-label><div id="tit">Case ID</div></ion-label>
+      <ion-input type="text" [(ngModel)]="cid"></ion-input>
+    </div>
+
+    <div class="fild">
+      <ion-label><p id="tit">Case Name: </p></ion-label>
+      <ion-input type="text" [(ngModel)]="cname"></ion-input>
+    </div>
+  </ion-card>
+
+  <ion-card class="upload-card">
+    <h6 class="card-title" style="text-align: left;">STEP 2: Upload Crime Scene Image</h6>
+
+    <div class="drop-zone">
+      <ion-icon name="cloud-upload-outline" class="upload-icon"></ion-icon>
+      <p>Drag & Drop your file here</p>
+      <input type="file" (change)="onFileChange($event)"/>
+    </div>
+    <p style="color: red; text-align: center;">Note: This are the only file types that are fine to upload<br>
+    .jpg, .jpeg, .png
+    -The files must not exceed to 100MB.-</p>
+  </ion-card>
+
+  <ion-card>
+    <h6>Uploaded Files</h6>
+    <ion-list>
+      <ion-item *ngFor="let file of files">
+        <ion-label>
+          <h2>{{ file.filename }}</h2>
+          <p>Type: {{ file.type }}</p>
+          <p>Uploaded at: {{ file.uploadedAt | date:'short' }}</p>
+        </ion-label>
+        <ion-thumbnail slot="end" *ngIf="file.filename.endsWith('.jpg') || file.filename.endsWith('.png')">
+          <img [src]="file.data" />
+        </ion-thumbnail>
+      </ion-item>
+    </ion-list>
+  </ion-card>
+
+  <div id="kkkk">
+    <ion-button id="sub" color="danger" (click)="submit()">Submit</ion-button>
+  </div>
+
+</ion-content>

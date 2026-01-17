@@ -1,0 +1,118 @@
+<ion-menu side="start" menuId="first" contentId="main-content">
+  <ion-content class="fides-sidebar-content">
+    <div class="sidebar-top">
+      <div class="logo-wrapper">
+        <div class="logo-circle"></div>
+        <h2 class="brand-name">FIDES</h2>
+      </div>
+      <ion-menu-toggle>
+        <ion-icon name="chevron-back-outline" class="close-icon"></ion-icon>
+      </ion-menu-toggle>
+    </div>
+
+    <div class="nav-container">
+      <ion-list lines="none" class="nav-list">
+        <ion-item button class="nav-item" [routerLink]="isAdminUser ? '/admin' : '/homepage'">
+          <ion-icon slot="start" name="grid-outline"></ion-icon>
+          <ion-label>Dashboard</ion-label>
+        </ion-item>
+        <ion-item button class="nav-item" routerLink="/cases">
+          <ion-icon slot="start" name="folder-open-outline"></ion-icon>
+          <ion-label>Cases</ion-label>
+        </ion-item>
+        <ion-item button class="nav-item" routerLink="/activitylog">
+          <ion-icon slot="start" name="document-text-outline"></ion-icon>
+          <ion-label>Activity Logs</ion-label>
+          <ion-badge slot="end" color="danger">12</ion-badge>
+        </ion-item>
+        <ion-item button class="nav-item" routerLink="/uploadnewcase" *ngIf="isAdminUser">
+          <ion-icon slot="start" name="cloud-upload-outline"></ion-icon>
+          <ion-label>Upload New Case</ion-label>
+        </ion-item>
+        <ion-item button class="nav-item active" routerLink="/seecompleted">
+          <ion-icon slot="start" name="folder-open-outline"></ion-icon>
+          <ion-label>See Completed Cases</ion-label>
+        </ion-item>
+        <ion-item button class="nav-item">
+          <ion-icon slot="start" name="settings-outline"></ion-icon>
+          <ion-label>Settings</ion-label>
+        </ion-item>
+      </ion-list>
+    </div>
+
+    <div class="sidebar-footer">
+      <ion-item button class="nav-item logout" (click)="logout()"><ion-icon slot="start" name="log-out-outline"></ion-icon><ion-label>Log out</ion-label></ion-item>
+    </div>
+  </ion-content>
+</ion-menu>
+
+<div class="ion-page" id="main-content">
+  <ion-header class="ion-no-border">
+    <ion-toolbar class="main-toolbar">
+      <ion-buttons slot="start">
+        <ion-button (click)="toggleMenu()">
+          <ion-icon name="menu-outline" class="menu-btn"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+      
+      <div class="header-search-container">
+        <h2 class="page-title-header">Case Repository</h2>
+      </div>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content [fullscreen]="true" class="dashboard-main">
+    <div class="main-body-container">
+      
+      <div class="welcome-section">
+        <h1>COMPLETED CASES</h1>
+        <p>Badge #01 | RA 10173 & 10175 Compliant Session</p>
+      </div>
+
+      <div class="barbar">
+        <div class="search-wrapper">
+          <ion-searchbar (ionInput)="onInput($event)" placeholder=""></ion-searchbar>
+          <div class="placeholder-viewport">
+            <span class="placeholder-text">Search by Case ID, Hash, or Badge Number</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="cases-list">
+        <ion-card *ngFor="let c of filteredCases" class="fides-case-card" (click)="viewCase(c)">
+          <div class="card-layout">
+            
+            <div class="case-thumbnail">
+              <ng-container *ngIf="c.files?.length">
+                <ng-container *ngFor="let f of c.files">
+                  <ion-img 
+                    *ngIf="(f.filename.endsWith('.jpg') || f.filename.endsWith('.png')) && f.type === 'crime_scene'" 
+                    [src]="f.data">
+                  </ion-img>
+                </ng-container>
+              </ng-container>
+              <ion-icon *ngIf="!c.files?.length" name="folder-open-outline" class="fallback-icon"></ion-icon>
+            </div>
+
+            <div class="case-info">
+              <div class="info-top">
+                <span class="case-badge">ID: {{ c.id }}</span>
+                <span class="status-indicator" [class.complete]="c.status === 'Complete'">{{ c.status }}</span>
+              </div>
+              
+              <h2 class="case-name">{{ c.name }}</h2>
+              
+              <div class="meta-data">
+                <p><ion-icon name="person-outline"></ion-icon> {{ c.verifiedBy }}</p>
+                <p><ion-icon name="trending-up-outline"></ion-icon> {{ c.progress }}</p>
+              </div>
+
+            </div>
+          </div>
+        </ion-card>
+      </div>
+
+    </div>
+  </ion-content>
+</div>

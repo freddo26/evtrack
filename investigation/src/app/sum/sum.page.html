@@ -1,0 +1,127 @@
+<ion-menu side="start" menuId="first" contentId="main-content">
+  <ion-content class="fides-sidebar-content">
+    <div class="sidebar-top">
+      <div class="logo-wrapper">
+        <div class="logo-circle"></div>
+        <h2 class="brand-name">FIDES</h2>
+      </div>
+      <ion-menu-toggle>
+        <ion-icon name="chevron-back-outline" class="close-icon"></ion-icon>
+      </ion-menu-toggle>
+    </div>
+
+    <div class="nav-container">
+      <ion-list lines="none" class="nav-list">
+        <ion-item button class="nav-item active" routerLink="/admin" *ngIf="isAdmin">
+          <ion-icon slot="start" name="grid-outline"></ion-icon>
+          <ion-label>Overview</ion-label>
+        </ion-item>
+        <ion-item button class="nav-item" routerLink="/cases">
+          <ion-icon slot="start" name="folder-open-outline"></ion-icon>
+          <ion-label>Cases</ion-label>
+        </ion-item>
+        <ion-item button class="nav-item" routerLink="/activitylog">
+          <ion-icon slot="start" name="document-text-outline"></ion-icon>
+          <ion-label>Activity Logs</ion-label>
+          <ion-badge slot="end" color="danger">12</ion-badge>
+        </ion-item>
+        <ion-item button class="nav-item" routerLink="/uploadnewcase">
+          <ion-icon slot="start" name="cloud-upload-outline"></ion-icon>
+          <ion-label>Upload New Case</ion-label>
+        </ion-item>
+        <ion-item button class="nav-item" routerLink="/seecompleted">
+          <ion-icon slot="start" name="folder-open-outline"></ion-icon>
+          <ion-label>See Completed Cases</ion-label>
+        </ion-item>
+        <ion-item button class="nav-item">
+          <ion-icon slot="start" name="settings-outline"></ion-icon>
+          <ion-label>Settings</ion-label>
+        </ion-item>
+      </ion-list>
+    </div>
+
+    <div class="sidebar-footer">
+      <ion-item button class="nav-item logout" routerLink="/home">
+        <ion-icon slot="start" name="log-out-outline"></ion-icon>
+        <ion-label>Log out</ion-label>
+      </ion-item>
+    </div>
+  </ion-content>
+</ion-menu>
+
+<div class="ion-page" id="main-content">
+  <ion-header class="ion-no-border">
+    <ion-toolbar class="main-toolbar">
+      <ion-buttons slot="start">
+        <ion-button (click)="toggleMenu()">
+          <ion-icon name="menu-outline" class="menu-btn"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+      
+      
+
+      <ion-buttons slot="end">
+        <ion-icon name="person-circle" class="user-profile-icon"></ion-icon>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content [fullscreen]="true" class="dashboard-main">
+    <div class="main-body-container">
+      
+      <div class="welcome-section">
+        <h1>{{ cname }}</h1>
+      </div>
+
+      <div class="upload-container-wrapper">
+        
+        <h3 class="section-title">1. CASE INFORMATION</h3>
+        <ion-card class="standard-card">
+          <div class="input-group">
+            <ion-label class="custom-label">Case ID</ion-label>
+            <ion-item lines="none" class="custom-input-item">
+              <ion-input type="text" [value]="cid" readonly></ion-input>
+              <ion-icon name="lock-closed-outline" slot="end" color="medium"></ion-icon>
+            </ion-item>
+          </div>
+
+          <div class="input-group">
+            <ion-label class="custom-label">Case Name</ion-label>
+            <ion-item lines="none" class="custom-input-item">
+              <ion-input type="text" [value]="cname" readonly></ion-input>
+              <ion-icon name="lock-closed-outline" slot="end" color="medium"></ion-icon>
+            </ion-item>
+          </div>
+          
+          <div class="case-preview-img" *ngIf="picture">
+            <ion-img [src]="picture"></ion-img>
+          </div>
+        </ion-card>
+
+        <h3 class="section-title">PAPERS UPLOADED</h3>
+        <ion-card class="standard-card queue-card" *ngIf="files.length > 0">
+          <ion-list lines="full">
+            <ion-item *ngFor="let file of files; let i = index" class="queue-item">
+              <ion-thumbnail slot="start" class="file-thumb" *ngIf="file.fileType === 'jpg' || file.fileType === 'jpeg' || file.fileType === 'png'">
+                <img [src]="file.data" />
+              </ion-thumbnail>
+              <div class="file-icon-placeholder" slot="start" *ngIf="file.fileType !== 'jpg' && file.fileType !== 'jpeg' && file.fileType !== 'png'">
+                <ion-icon name="document-attach"></ion-icon>
+              </div>
+              <ion-label>
+                <h2 class="file-name">{{ file.filename }}</h2>
+                <p class="file-info">{{ file.type }} • {{ file.uploadedAt | date:'short' }}</p>
+              </ion-label>
+              <ion-button slot="end" fill="clear" (click)="downloadFile(file)">
+                <ion-icon name="download-outline"></ion-icon>
+              </ion-button>
+            </ion-item>
+          </ion-list>
+        </ion-card>
+
+      </div>
+    </div>
+
+    <ion-button (click)="exportAsZip()">Export as ZIP</ion-button>
+  </ion-content>
+</div>

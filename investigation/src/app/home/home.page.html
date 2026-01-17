@@ -1,0 +1,46 @@
+<ion-content [fullscreen]="true" class="center-page">
+  <ion-card>
+    <div class="card-header">
+      <img src="/assets/logo.png" alt="FIDES Logo" class="logo-image">
+      <h1>Welcome Back<span>!</span></h1>
+      <p class="subtitle">Please log in to continue</p>
+    </div>
+
+    <div class="form-container">
+      <div class="field">
+        <ion-label>Badge Number</ion-label>
+        <ion-input 
+          type="text" 
+          placeholder="Enter your badge number" 
+          [(ngModel)]="username"
+          class="custom-input">
+        </ion-input>
+      </div>
+
+      <div class="field">
+        <ion-label>Password</ion-label>
+        <div class="password-wrapper">
+          <ion-input 
+            [type]="show ? 'text' : 'password'" 
+            placeholder="Enter your password" 
+            [(ngModel)]="password"
+            class="custom-input">
+          </ion-input>
+          <ion-icon
+            [name]="show ? 'eye-off-outline' : 'eye-outline'"
+            (click)="show = !show"
+            class="toggle-password">
+          </ion-icon>
+        </div>
+      </div>
+
+      <ion-button (click)="verify()" expand="block" class="login-btn">
+        Log In
+      </ion-button>
+
+      <a class="forgot-link">
+        <span>Forgot Password?</span>
+      </a>
+    </div>
+  </ion-card>
+</ion-content>
